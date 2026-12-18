@@ -1,0 +1,6 @@
+{
+  "name": "CodePulse",
+  "description": "An AI-powered code runner and coding playground with instant execution, debugging, and code generation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

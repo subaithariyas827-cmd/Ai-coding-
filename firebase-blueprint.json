@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "CodeSnippet": {
+      "title": "CodeSnippet",
+      "description": "A user-authored code snippet with language metadata and last execution output.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Snippet title (1 to 80 characters)."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["javascript", "python", "kotlin", "cpp", "java", "typescript", "sql", "bash"],
+          "description": "Programming language identifier."
+        },
+        "code": {
+          "type": "string",
+          "description": "Source code content (up to 32000 characters)."
+        },
+        "lastOutput": {
+          "type": "string",
+          "description": "Optional last execution stdout/stderr output (up to 16000 characters)."
+        },
+        "lastRunMode": {
+          "type": "string",
+          "enum": ["device_js", "ai_sandbox", "none"],
+          "description": "Runtime mode used for the last execution."
+        },
+        "starred": {
+          "type": "boolean",
+          "description": "Whether the snippet is pinned or starred."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "title", "language", "code", "starred", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/snippets/{snippetId}": {
+      "schema": { "$ref": "#/entities/CodeSnippet" },
+      "description": "User-owned saved code snippets isolated under the authenticated user's UID."
+    }
+  }
+}
